@@ -32,7 +32,7 @@ See the source code of this page for the frontmatter.
 
 Use fenced divs for side notes: `::: {#rem-xxx .aside} ... :::`. Reference each note in the main text with `(@rem-xxx)`. Do not restrict to `rem`; use any other suitable prefix when appropriate. For nested div, remember to use more colons to indicate the level of nesting.
 
-Place the margin-note directly after the main text div that references it, so that they are aligned vertically.
+Place the margin-note directly after the main text div that references it, so that they are aligned vertically. Ensure every side note is anchored: always reference it in the main text.
 
 We choose to refrain from footnotes because Quarto's implementation conflicts a little when mixing different margin system. Footnotes are actually good, but there are bugs on the Quarto side.
 

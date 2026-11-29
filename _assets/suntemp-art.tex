@@ -118,7 +118,9 @@ $endif$
 
 \usepackage[backend=biber,style=alphabetic,autocite=plain]{biblatex}
 % \usepackage[backend=biber,style=gb7714-2015,autocite=plain]{biblatex}
+$for(bibliography)$
 \addbibresource{$bibliography$}
+$endfor$
 
 % --- hyperref ---
 
@@ -341,11 +343,13 @@ $endif$
 
 $body$
 
+$if(bibliography)$
 \ifzh
   \printbibliography[title={参考文献}]
 \else
   \printbibliography
 \fi
+$endif$
 
 $for(include-after)$
 $include-after$

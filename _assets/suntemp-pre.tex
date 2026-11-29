@@ -47,7 +47,9 @@ $endif$
 
 \RequirePackage[backend=biber,style=alphabetic,autocite=plain]{biblatex}
 % \RequirePackage[backend=biber,style=gb7714-2015,autocite=plain]{biblatex}
+$for(bibliography)$
 \addbibresource{$bibliography$}
+$endfor$
 
 \makeatletter % force emph things in biblatex to be italic
 \renewrobustcmd*{\mkbibemph}{\mkbibitalic}

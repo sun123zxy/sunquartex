@@ -729,11 +729,3 @@ format:
 #### 网页端 Github Action 时 TinyTeX / TikZ 安装 / 渲染失败？
 
 - 有时网络不稳定，请检查报错信息并重试．
-- 如果你开启了选择性渲染（`project.render`），请检查 Github Actions 文件，确保 TikZ 预渲染使用的临时文件被加入到渲染列表中：
-
-```yaml
-project:
-  render:
-    - temp.qmd
-    - ... # your target files
-```

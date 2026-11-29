@@ -56,9 +56,11 @@ jobs:
       # To import libraries in advance for tikz image generation
       - name: Prepare for TikZ rendering
         run: |
-          echo "" >> temp.qmd
-          quarto render temp.qmd --to=pdf --template=_assets/suntemp-tikz.tex
-          rm temp.qmd
+          warmup_dir=$(mktemp -d)
+          trap 'rm -rf -- "$warmup_dir"' EXIT
+          printf '\n' > "$warmup_dir/warmup.qmd"
+          quarto render "$warmup_dir/warmup.qmd" --to=pdf --pdf-engine=xelatex --quiet \
+            --template="$PWD/_assets/suntemp-tikz.tex" --output-dir="$warmup_dir"
 
       # From https://github.com/actions/setup-python
       - name: Setup Python

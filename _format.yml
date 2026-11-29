@@ -24,6 +24,7 @@ format:
     link-external-icon: true
     link-external-newwindow: true
     toc: true
+    include-after-body: _assets/mobile-format-links.html
     # include-in-header: # this is used to include custom HTML header content
     #   - file: _assets/html-preset.html
   pdf:

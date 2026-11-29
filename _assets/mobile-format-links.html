@@ -1,0 +1,22 @@
+<script>
+(() => {
+  const formats = document.querySelector("#quarto-margin-sidebar .quarto-alternate-formats");
+  const content = document.querySelector("main#quarto-document-content");
+  if (!formats || !content) return;
+
+  const links = formats.cloneNode(true);
+  const updateVisibility = () => {
+    links.hidden = formats.getClientRects().length > 0;
+  };
+  updateVisibility();
+
+  const title = content.querySelector(":scope > #title-block-header");
+  if (title) {
+    title.after(links);
+  } else {
+    content.prepend(links);
+  }
+
+  new ResizeObserver(updateVisibility).observe(formats);
+})();
+</script>

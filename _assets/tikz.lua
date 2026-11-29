@@ -43,11 +43,7 @@ local function tikz2image(src, filetype)
       local result, command, log = execute_command(
         'xelatex -interaction=nonstopmode -halt-on-error mytikz.tex', 'xelatex_output.log'
       )
-      if not result then
-        print('Command failed: ' .. command)
-        print(log)
-      end
-      assert(result, "failed to compile TeX file to PDF. Logs printed above.")
+      assert(result, ("failed to compile TeX file to PDF.\nCommand: %s\n%s"):format(command or "", log or ""))
 
       result, command, log = execute_command('dvisvgm mytikz.pdf --pdf --zoom=1.5 --font-format=woff2 --no-styles', 'dvisvgm_output.log')
       if not result then

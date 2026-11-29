@@ -480,6 +480,8 @@ This is a QR code
 
 以后的每次向 `master` 的 push（或在 Actions 分页手动触发工作流）均会触发 GitHub Actions 自动完成网站生成与部署．
 
+工作流会先在临时目录中用 XeLaTeX 预热 TikZ 所需的宏包，结束后清理预热文件。项目中已有的 `temp.qmd` 会保留，并按正常配置参与网站渲染。
+
 ### 输出为整本书（Book）
 
 我们支持 HTML / PDF / DOCX 书籍打包．请阅读并调整 `_quarto-book.yml` 的配置．包括：

@@ -1,14 +1,19 @@
 <script>
 (() => {
-  const formats = document.querySelector("#quarto-margin-sidebar .quarto-alternate-formats");
+  const sidebar = document.querySelector("#quarto-margin-sidebar");
   const content = document.querySelector("main#quarto-document-content");
-  if (!formats || !content) return;
+  if (!sidebar || !content) return;
 
-  const links = formats.cloneNode(true);
-  const updateVisibility = () => {
-    links.hidden = formats.getClientRects().length > 0;
-  };
-  updateVisibility();
+  const links = document.createDocumentFragment();
+  for (const group of sidebar.querySelectorAll(".quarto-alternate-formats, .quarto-other-links")) {
+    const copy = group.cloneNode(true);
+    const updateVisibility = () => {
+      copy.hidden = group.getClientRects().length > 0;
+    };
+    updateVisibility();
+    links.append(copy);
+    new ResizeObserver(updateVisibility).observe(group);
+  }
 
   const title = content.querySelector(":scope > #title-block-header");
   if (title) {
@@ -16,7 +21,5 @@
   } else {
     content.prepend(links);
   }
-
-  new ResizeObserver(updateVisibility).observe(formats);
 })();
 </script>

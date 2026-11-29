@@ -40,12 +40,14 @@ local function tikz2image(src, filetype)
       f:write(tikz_doc_template:format(src))
       f:close()
       
-      local result, command, log = execute_command('xelatex mytikz.tex', 'xelatex_output.log')
+      local result, command, log = execute_command(
+        'xelatex -interaction=nonstopmode -halt-on-error mytikz.tex', 'xelatex_output.log'
+      )
       if not result then
         print('Command failed: ' .. command)
         print(log)
-        error("failed to compile TeX file to PDF. Logs printed above.")
       end
+      assert(result, "failed to compile TeX file to PDF. Logs printed above.")
 
       result, command, log = execute_command('dvisvgm mytikz.pdf --pdf --zoom=1.5 --font-format=woff2 --no-styles', 'dvisvgm_output.log')
       if not result then

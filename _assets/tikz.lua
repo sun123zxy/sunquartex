@@ -46,16 +46,9 @@ local function tikz2image(src, filetype)
       assert(result, ("failed to compile TeX file to PDF.\nCommand: %s\n%s"):format(command or "", log or ""))
 
       result, command, log = execute_command('dvisvgm mytikz.pdf --pdf --zoom=1.5 --font-format=woff2 --no-styles', 'dvisvgm_output.log')
-      if not result then
-        print('Command failed: ' .. command)
-        print(log)
-        error("failed to convert PDF file to SVG. Logs printed above.")
-      end
-      
-      local str = read_file('mytikz.svg')
-      if not str then
-        error("failed to open converted SVG file")
-      end
+      assert(result, ("failed to convert PDF file to SVG.\nCommand: %s\n%s"):format(command or "", log or ""))
+
+      local str = assert(read_file('mytikz.svg'), "failed to open converted SVG file")
       processed_tikz_count = processed_tikz_count + 1
       return str
     end)

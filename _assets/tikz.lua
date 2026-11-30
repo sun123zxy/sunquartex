@@ -59,7 +59,7 @@ local function code_block_filter(el)
   local type = el.classes[1]
   if type == "{tikz}" then
     if quarto.doc.is_format("pdf") or quarto.doc.is_format("beamer") then
-      return pandoc.RawInline("latex", el.text)
+      return pandoc.RawBlock("latex", el.text)
     elseif quarto.doc.is_format("html") then
       if processed_tikz_count == 0 then
         -- Quarto's error() logs the message. Lua's assertion stops the render.

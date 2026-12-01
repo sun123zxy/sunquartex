@@ -6,22 +6,13 @@ local stats = {
 
 local function Meta(meta)
   if FORMAT == 'html' then
-    local header_includes = meta['header-includes']
-    if not header_includes then
-      header_includes = pandoc.List()
-    elseif type(header_includes) ~= 'table' or not header_includes.t then
-      header_includes = pandoc.List{header_includes}
-    end
-    header_includes:insert(pandoc.RawBlock('html',[[<script>
-MathJax = {
-  tex: {
-    macros: {
-        SunQuarTeX: String.raw`\mathrm{\mathbf S \;\!\! {\scriptstyle \mathbf U \;\!\! \mathbb N} \mathbb Q \;\!\! {\scriptstyle \mathbf U \;\!\! \;\!\! \mathbf A \;\!\! \mathbb R} \;\!\! \;\!\! \mathbf{\TeX}}`
-    }
-  }
-};
-</script>]]))
-    meta['header-includes'] = header_includes
+    quarto.doc.include_text('in-header', [[<script>
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = Object.assign({
+  SunQuarTeX: String.raw`\mathrm{\mathbf S \;\!\! {\scriptstyle \mathbf U \;\!\! \mathbb N} \mathbb Q \;\!\! {\scriptstyle \mathbf U \;\!\! \;\!\! \mathbf A \;\!\! \mathbb R} \;\!\! \;\!\! \mathbf{\TeX}}`
+}, window.MathJax.tex.macros || {});
+</script>]])
     stats.meta_fancify_status = 'applied'
   elseif FORMAT == 'latex' or FORMAT == 'pdf' or FORMAT == 'beamer' then
     meta['sunquartex-logo'] = pandoc.RawBlock('tex', [[\newcommand{\SunQuarTeX}{\(\mathrm{\mathbf S \;\!\! {\scriptstyle \mathbf U \;\!\! \mathbb N} \mathbb Q \;\!\! {\scriptstyle \mathbf U \;\!\! \;\!\! \mathbf A \;\!\! \mathbb R} \;\!\! \;\!\! \text{\bfseries \TeX}}\)}]])

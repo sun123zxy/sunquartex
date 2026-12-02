@@ -176,7 +176,7 @@ SageMath 在 Windows 原生环境下安装极为困难，我们建议通过直�
 
 :::{.remark}
 
-除了直接使用使用 Jupyter Lab / Notebook 编辑 `.ipynb` 文件外，也可以使用 VSCode 官方支持的 [Jupyter 插件](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter) 获得编辑器内的 Notebook 编辑体验．该插件还支持远程 Jupyter 服务器连接，您可以在本地使用 VSCode 编辑器连接远程服务器上的 Jupyter 内核进行计算．例如：您可以在 WSL 环境中安装 Jupyter 和 SageMath 内核，在 Windows 原生环境中使用 VSCode 编辑器连接 WSL 中的 Jupyter 服务器进行计算．
+除了直接使用 Jupyter Lab / Notebook 编辑 `.ipynb` 文件外，也可以使用 VSCode 官方支持的 [Jupyter 插件](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter) 获得编辑器内的 Notebook 编辑体验．该插件还支持远程 Jupyter 服务器连接，您可以在本地使用 VSCode 编辑器连接远程服务器上的 Jupyter 内核进行计算．例如：您可以在 WSL 环境中安装 Jupyter 和 SageMath 内核，在 Windows 原生环境中使用 VSCode 编辑器连接 WSL 中的 Jupyter 服务器进行计算．
 :::
 
 ### 表格
@@ -434,7 +434,7 @@ TikZ 示例
 
 ### Lean 代码高亮与带注释源码导入
 
-[`assets/lean.xml`](assets/lean.xml) 用于 Pandoc 的 Lean 代码高亮．直接使用 `lean` 作为代码块的语言标记即可．
+[`_assets/lean.xml`](_assets/lean.xml) 用于 Pandoc 的 Lean 代码高亮．直接使用 `lean` 作为代码块的语言标记即可．
 
 [`_assets/lean-include.lua`](_assets/lean-include.lua) shortcode 用于直接将带有注释的 Lean 代码导入转换为 Markdown．使用如下格式即可导入：
 
@@ -488,7 +488,7 @@ This is a QR code
 - `site-url`：如果您希望非 HTML 格式下的不在书内的相对链接被解析到相对指定网站根目录
 - 其它渲染选项．注意书籍渲染的逻辑是将各章节直接拼接到 `chapters` 列表中首个文件处渲染．我们建议您确保此处文档头包含正确的 `lang`、合并好的 `bibliography` 和输出格式选项．
 
-图片、书内引用会被正确处理，但超链接需要额外小心：请参考 [`examples/cnart.qmd`](examples/cnart.qmd) 中相关部分（[@sec-link-test]）的写法处理．
+图片、书内引用会被正确处理，但超链接需要额外小心：请参考 [`examples/cnart.qmd`](examples/cnart.qmd) 中[超链接测试](examples/cnart.qmd#sec-link-test)一节的写法处理．
 
 渲染时，请使用 `quarto render --profile=book`．
 
@@ -615,7 +615,7 @@ format:
 
 Issue 中跟踪了一些计划中的功能和已知问题，Q&A 没有涉及的内容可移步参考．
 
-我们提供的 YAML 文档头样式只覆盖了了极小一部分功能．更深入的魔改需要您
+我们提供的 YAML 文档头样式只覆盖了极小一部分功能．更深入的魔改需要您
 
 - 进一步学习底层软件 Quarto，魔改本仓库的默认配置
 - 进一步学习 Pandoc，编写 LaTeX 模板 / Lua filter
@@ -682,7 +682,7 @@ Quarto 对标题层级的处理比较混乱——例如，Book 项目中 Quarto 
 
 #### 关于文档附录
 
-注意区分书籍附录和文档附录．文档附录目前 Quarto 没有很好的跨格式支持，见 [Quarto Issue #10928](https://github.com/quarto-dev/quarto-cli/issues/10928)）．我们建议您使用如下方式确保 HTML / PDF 格式下的正常渲染：
+注意区分书籍附录和文档附录．文档附录目前 Quarto 没有很好的跨格式支持，见 [Quarto Issue #10928](https://github.com/quarto-dev/quarto-cli/issues/10928)．我们建议您使用如下方式确保 HTML / PDF 格式下的正常渲染：
 
 `````md
 ```{=latex}

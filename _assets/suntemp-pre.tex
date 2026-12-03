@@ -10,7 +10,7 @@
     \def\transreferences{参考文献}
 }{
     \zhfalse
-    \documentclass[fontset=fandol,envcountsect]{beamer}
+    \documentclass[envcountsect]{beamer}
     \def\transmodified{Last modified on}
     \def\transtoc{Table of Contents}
     \def\transreferences{References}
@@ -150,6 +150,8 @@ $if(custom-color.remark)$
 \AtBeginEnvironment{proof}{\setbeamercolor{block title}{bg=$custom-color.remark$}}
 \AtBeginEnvironment{solution}{\setbeamercolor{block title}{bg=$custom-color.remark$}}
 \AtBeginEnvironment{remark}{\setbeamercolor{block title}{bg=$custom-color.remark$}}
+\AtBeginEnvironment{refsolution}{\setbeamercolor{block title}{bg=$custom-color.remark$}}
+\AtBeginEnvironment{refremark}{\setbeamercolor{block title}{bg=$custom-color.remark$}}
 $endif$
 
 $if(custom-color.link)$

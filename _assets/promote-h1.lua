@@ -6,7 +6,10 @@ function Pandoc (doc)
         doc.meta.title = h.content
         quarto.log.output("Promoted H1 to title: " .. pandoc.utils.stringify(h.content))
         flag = true
-        return {}  -- remove this heading from the body
+        if h.identifier ~= '' then
+          return pandoc.Div({}, pandoc.Attr(h.identifier))
+        end
+        return {}
       end
     end
   }

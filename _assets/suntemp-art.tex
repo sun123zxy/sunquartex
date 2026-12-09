@@ -188,11 +188,9 @@ $endfor$
 % --- abstract ---
 
 \ifzh
-  %\ifcsdef{myenvironment}{%
-    \renewenvironment{abstract}{\zihao{-5} \textbf{摘要} \kaishu}{}
-  %}{}
+  \DeclareDocumentEnvironment{abstract}{}{\zihao{-5} \textbf{摘要} \kaishu}{}
 \else
-  \renewenvironment{abstract}{\noindent \small \textbf{Abstract.}}{}
+  \DeclareDocumentEnvironment{abstract}{}{\noindent \small \textbf{Abstract.}}{}
 \fi
 
 % -- math --

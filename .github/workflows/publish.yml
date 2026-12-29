@@ -34,10 +34,14 @@ jobs:
           # uncomment below and fill to pin a version
           version: 1.11.9
       
-      # To update PATH
-      - name: Set up TinyTeX via Quarto manually
+      # Pin TinyTeX to the final TeX Live 2025 release (v2026.03) and frozen historic repo,
+      # because Fandol fonts were removed from TeX Live 2026 on 2026-12-18 (see #37).
+      - name: Set up TinyTeX (TeX Live 2025)
         run: |
-          quarto install tinytex --update-path
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL https://tinytex.yihui.org/install-bin-unix.sh | TINYTEX_INSTALLER=TinyTeX TINYTEX_VERSION=2026.03 sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/tlmgr" option repository https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2025/tlnet-final
       - name: Update TeX packages
         run: |
           tlmgr update --self

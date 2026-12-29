@@ -107,7 +107,7 @@ TinyTeX 安装需要畅通的外网环境．如果您使用 Clash 作为代理�
 
 正常指定 format 即可．
 
-- 如需保留编译 PDF 时使用的中间 `.tex` 文件，可运行 `quarto render <file>.qmd --to=pdf -M keep-tex:true`．生成的 `.tex` 文件与原 `.qmd` 文件位于同一目录．对于 Beamer，将 `--to=pdf` 换成 `--to=beamer` 即可．
+- 如需保留中间 `.tex` 文件，可在渲染时添加 `-M keep-tex:true` 选项，或取消 `_format.yml` 中 `keep-tex: true` 的注释．生成的 `.tex` 文件位于原 `.qmd` 同级目录．
 
 ### Computation 功能
 

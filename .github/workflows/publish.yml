@@ -39,9 +39,13 @@ jobs:
       #   quarto install tinytex --update-path
       - name: Set up TinyTeX
         run: |
+          # Ensure ~/.local/bin exists so the installer places tlmgr symlinks there.
           mkdir -p "$HOME/.local/bin"
+          # TINYTEX_INSTALLER=TinyTeX matches the package bundle installed by Quarto.
           curl -fsSL https://tinytex.yihui.org/install-bin-unix.sh | TINYTEX_INSTALLER=TinyTeX TINYTEX_VERSION=2026.03 sh
+          # Expose TinyTeX symlinks on PATH for subsequent workflow steps.
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          # Point tlmgr to the matching historic TeX Live repository (GITHUB_PATH takes effect in the next step).
           "$HOME/.local/bin/tlmgr" option repository https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2025/tlnet-final
       - name: Update TeX packages
         run: |

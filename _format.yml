@@ -26,32 +26,7 @@ format:
     toc: true
     # include-in-header: # this is used to include custom HTML header content
     #   - file: _assets/html-preset.html
-  pdf:
-    # keep-tex: true
-    pdf-engine: xelatex
-    cite-method: biblatex # override the default csl cite method
-    execute:
-      echo: false
-    fig-pos: false
-    template: _assets/suntemp-art.tex
-    include-in-header:
-      text: "" # Ensure that the user defined header is at the first position of header-includes
-    # toc: true
-    custom-theorem:
-#     numbered-within: section
-      numbered-alike: true
-  # Keep the article defaults in sync with pdf for --to latex.
-  latex:
-    pdf-engine: xelatex
-    cite-method: biblatex
-    execute:
-      echo: false
-    fig-pos: false
-    template: _assets/suntemp-art.tex
-    include-in-header:
-      text: "" # Ensure that the user defined header is at the first position of header-includes
-    custom-theorem:
-      numbered-alike: true
+  pdf: default # Preserve format order. Article settings are in _assets/article.yml.
   docx:
     reference-doc: _assets/suntemp-art.docx
   gfm:

@@ -1,5 +1,3 @@
-# Restore validation after _assets/article.yml.
-validate-yaml: true
 
 filters:
   - at: pre-ast
@@ -17,6 +15,12 @@ format:
     filters: 
       - callouty-theorem
       - _assets/promote-h1.lua
+  pdf:
+   filters:
+      - at: pre-ast
+        path: _assets/aside-appendix.lua
+      - at: post-quarto
+        path: _assets/offpage-crosslinks.lua
   docx:
     filters:
       - at: post-quarto

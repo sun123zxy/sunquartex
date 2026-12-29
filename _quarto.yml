@@ -8,5 +8,4 @@ profile:
 
 metadata-files: 
   - _format.yml
-  - _assets/article.yml
   - _filter.yml

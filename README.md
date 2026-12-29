@@ -107,7 +107,7 @@ TinyTeX 安装需要畅通的外网环境．如果您使用 Clash 作为代理�
 
 正常指定 format 即可．
 
-- 可在渲染时使用 `--to=latex` 直接导出使用文章模板的 `.tex` 文件，无需编译 PDF．`latex` 与 `pdf` 是两个独立的输出格式，仅写在 `format.pdf` 下的选项（如 `toc`）不会自动应用到 `latex`．若需保留编译 PDF 时实际使用的中间 `.tex` 文件，可使用 `--to=pdf -M keep-tex:true`．
+- 如需保留编译 PDF 时使用的中间 `.tex` 文件，可运行 `quarto render <file>.qmd --to=pdf -M keep-tex:true`．生成的 `.tex` 文件与原 `.qmd` 文件位于同一目录．对于 Beamer，将 `--to=pdf` 换成 `--to=beamer` 即可．
 
 ### Computation 功能
 

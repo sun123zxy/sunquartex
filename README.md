@@ -107,7 +107,7 @@ TinyTeX 安装需要畅通的外网环境．如果您使用 Clash 作为代理�
 
 正常指定 format 即可．
 
-- 可在渲染时使用 `--to=latex` 选项输出中间 `.tex` 文件．
+- 如需保留中间 `.tex` 文件，可在渲染时添加 `-M keep-tex:true` 选项，或取消 `_format.yml` 中 `keep-tex: true` 的注释．生成的 `.tex` 文件位于原 `.qmd` 同级目录．
 
 ### Computation 功能
 

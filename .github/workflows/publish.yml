@@ -34,8 +34,9 @@ jobs:
           # uncomment below and fill to pin a version
           version: 1.11.9
       
-      # Pin TeX version in CI
-      # quarto install tinytex --update-path
+      # Pin TinyTeX / TeX Live version in CI.
+      # To use the latest TinyTeX via Quarto instead, replace this step with:
+      #   quarto install tinytex --update-path
       - name: Set up TinyTeX
         run: |
           mkdir -p "$HOME/.local/bin"

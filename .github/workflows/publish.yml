@@ -34,9 +34,9 @@ jobs:
           # uncomment below and fill to pin a version
           version: 1.11.9
       
-      # Pin TinyTeX to the final TeX Live 2025 release (v2026.03) and frozen historic repo,
-      # because Fandol fonts were removed from TeX Live 2026 on 2026-12-18 (see #37).
-      - name: Set up TinyTeX (TeX Live 2025)
+      # Pin TeX version in CI
+      # quarto install tinytex --update-path
+      - name: Set up TinyTeX
         run: |
           mkdir -p "$HOME/.local/bin"
           curl -fsSL https://tinytex.yihui.org/install-bin-unix.sh | TINYTEX_INSTALLER=TinyTeX TINYTEX_VERSION=2026.03 sh
